@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>耳道观察 · 小红书轮播图</title>
+<style>
+@font-face{font-family:"Huang You";src:url(../fonts/huangyou.woff2) format("woff2")}
+@font-face{font-family:"WenKai";src:url(../fonts/wenkai.woff2) format("woff2")}
+:root{--night:#1f0f17;--night2:#2d1722;--milk:#f6e7d8;--milk2:#cdb3a6;--amber:#f0a530;--amber2:#ffc766;--brown:#2a1208;--alarm:#e5322d;
+  --disp:"Huang You",sans-serif;--body:"WenKai",sans-serif;--ui:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:#555;display:grid;gap:40px;padding:40px;justify-content:center}
+.s{width:1080px;height:1440px;position:relative;overflow:hidden;background:var(--night);color:var(--milk);font-family:var(--body);padding:96px 88px;display:flex;flex-direction:column}
+.s.am{background:var(--amber);color:var(--brown)}
+.s.br{background:var(--brown)}
+h1,h2{font-family:var(--disp);font-weight:400;line-height:1.08}
+h1{font-size:118px}
+h2{font-size:96px}
+.acc{color:var(--amber)}
+.am .acc{color:#7a2e08}
+.tag{font:600 34px/1 var(--ui);color:var(--milk2);display:flex;gap:18px;flex-wrap:wrap}
+.tag span{border:3px solid #f6e7d855;border-radius:999px;padding:16px 28px}
+.page{position:absolute;right:88px;bottom:72px;font:600 30px/1 var(--ui);color:var(--milk2)}
+.am .page{color:#7a3b08}
+.brand{position:absolute;left:88px;bottom:72px;font:44px/1 var(--disp);color:var(--amber)}
+.am .brand{color:var(--brown)}
+/* 封面 */
+.lens{width:760px;height:760px;border-radius:50%;overflow:hidden;position:relative;align-self:center;margin:56px 0 64px;box-shadow:0 0 0 18px var(--night2),0 0 0 20px #f6e7d822}
+.lens svg{position:absolute;inset:0;width:100%;height:100%}
+.lens .dk{position:absolute;inset:0;background:#120810;-webkit-mask-image:radial-gradient(circle at 52% 58%,transparent 0 27%,#000 44%);mask-image:radial-gradient(circle at 52% 58%,transparent 0 27%,#000 44%)}
+/* 痛点 */
+.pain{list-style:none;padding:0;margin-top:72px;display:grid;gap:40px}
+.pain li{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:baseline;border-bottom:3px solid #f6e7d81f;padding-bottom:40px}
+.pain b{font:84px/1 var(--disp);color:var(--amber);font-weight:400}
+.pain span{font-size:44px;line-height:1.5;color:var(--milk)}
+/* 原理 */
+.dia{margin-top:64px;background:#fff3dd;border-radius:48px;padding:36px;position:relative}
+.dia svg{width:100%;display:block;border-radius:28px}
+.dia .l{position:absolute;font:700 30px/1.2 var(--ui);color:#7a3b08}
+.alarm{margin-top:40px;align-self:flex-start;background:var(--alarm);color:#fff;font:700 46px/1 var(--ui);padding:28px 44px;border-radius:999px}
+.big{font-size:46px;line-height:1.55;margin-top:44px}
+/* 清单 */
+.need{list-style:none;padding:0;margin-top:36px}
+.need li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:24px 0;border-bottom:3px solid #f6e7d822;font:68px/1.1 var(--disp)}
+.need small{font:34px/1.3 var(--ui);color:var(--milk2)}
+.need .no{color:#b9a093;text-decoration:line-through;text-decoration-thickness:6px;text-decoration-color:var(--amber)}
+.steps{list-style:none;padding:0;margin-top:40px;display:grid;gap:16px;counter-reset:n}
+.steps li{counter-increment:n;display:grid;grid-template-columns:84px 1fr;gap:28px;align-items:center;background:#f6e7d812;border-radius:36px;padding:24px 30px}
+.steps li::before{content:counter(n);width:84px;height:84px;border-radius:50%;background:var(--amber);color:var(--brown);font:700 44px/84px var(--ui);text-align:center}
+.steps b{display:block;font:700 44px/1.3 var(--ui)}
+.steps span{font-size:36px;line-height:1.45;color:var(--milk2)}
+/* 实话 */
+.hon{list-style:none;padding:0;margin-top:56px;display:grid;gap:26px}
+.hon li{background:var(--night2);border-radius:36px;padding:34px 38px;font-size:40px;line-height:1.5}
+.hon b{color:var(--amber);font-family:var(--ui)}
+.end{margin-top:auto;margin-bottom:130px;padding-top:48px;font:76px/1.15 var(--disp)}
+/* 分享图 */
+.share{width:1200px;height:630px;padding:64px 72px;display:grid;grid-template-columns:1fr 470px;gap:40px;align-items:center}
+.share .lens{width:470px;height:470px;margin:0}
+.share h1{font-size:86px}
+.share p{font:600 32px/1.5 var(--ui);color:var(--milk2);margin-top:28px}
+</style>
+</head>
+<body>
+
+<!-- 1 封面 -->
+<section class="s" id="s1">
+  <h1>掏耳朵<br><span class="acc">终于能看着掏了</span></h1>
+  <div class="lens">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="skinG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#f6c1ad"/><stop offset=".6" stop-color="#e8927c"/><stop offset="1" stop-color="#a24b40"/></radialGradient>
+        <radialGradient id="holeG" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1a0a0e"/><stop offset=".7" stop-color="#3a1416"/><stop offset="1" stop-color="#7a3530"/></radialGradient>
+        <radialGradient id="waxG" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#e09a35"/><stop offset="1" stop-color="#8f5112"/></radialGradient>
+      </defs>
+      <rect width="400" height="400" fill="#8e4136"/>
+      <path d="M120 40 C260 10 360 90 350 210 C342 300 280 370 200 372 C150 374 120 340 130 300 C140 262 186 258 196 226 C206 194 160 186 150 150 C138 108 160 70 120 40Z" fill="url(#skinG)"/>
+      <path d="M150 66 C250 50 320 110 314 200 C308 270 262 326 206 334" fill="none" stroke="#b4584a" stroke-width="14" stroke-linecap="round" opacity=".7"/>
+      <path d="M168 96 C236 90 286 138 282 196" fill="none" stroke="#f9d0c0" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+      <path d="M118 236 C96 224 92 196 112 184 C130 176 150 196 146 222 C143 238 132 242 118 236Z" fill="#d97a66"/>
+      <ellipse cx="196" cy="226" rx="54" ry="46" fill="url(#holeG)"/>
+      <ellipse cx="190" cy="214" rx="30" ry="25" fill="#12060a"/>
+      <path d="M214 236 C230 230 244 240 240 254 C236 266 214 268 206 258 C200 250 204 240 214 236Z" fill="url(#waxG)"/>
+      <path d="M160 204 C168 196 182 198 182 208 C182 216 170 220 162 216 C156 213 156 208 160 204Z" fill="url(#waxG)" opacity=".9"/>
+      <circle cx="226" cy="244" r="4" fill="#fff3c8" opacity=".8"/>
+    </svg>
+    <div class="dk"></div>
+  </div>
+  <div class="tag"><span>不用买可视耳勺</span><span>iPhone + Mac</span><span>捅深了会报警</span></div>
+  <span class="page">1/5</span>
+</section>
+
+<!-- 2 痛点 -->
+<section class="s" id="s2">
+  <h2>自己掏耳朵<br><span class="acc">这四件事一直很烦</span></h2>
+  <ul class="pain">
+    <li><b>看不见</b><span>对着镜子只照得到耳廓，耳道是个黑洞，全凭手感。</span></li>
+    <li><b>光不够</b><span>拿手电就少一只手拉耳朵，不照又看不清。</span></li>
+    <li><b>怕掏伤</b><span>最怕一不留神捅深了，每次下手都没底。</span></li>
+    <li><b>想记录</b><span>掏出一大块想拍下来，结果糊成一片。</span></li>
+  </ul>
+  <span class="brand">耳道观察</span><span class="page">2/5</span>
+</section>
+
+<!-- 3 原理 -->
+<section class="s am" id="s3">
+  <h2>耳勺捅深了<br><span class="acc">它会喊停</span></h2>
+  <p class="big">在耳勺安全深度处画一圈荧光记号。手机摄像头一直盯着它：记号钻进耳道、看不见了，马上响铃加红屏。</p>
+  <div class="dia">
+    <svg viewBox="0 0 640 260" aria-hidden="true">
+      <defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#b4584a" stroke-width="2" opacity=".35"/></pattern></defs>
+      <rect width="640" height="260" fill="#ffe9c4"/>
+      <rect x="0" y="0" width="200" height="260" fill="#fff6e4"/>
+      <path d="M200 40 L600 40 L600 98 L560 98 C548 98 540 104 540 112 L200 104Z" fill="#e8927c"/>
+      <path d="M200 156 L540 148 C540 156 548 162 560 162 L600 162 L600 220 L200 220Z" fill="#e8927c"/>
+      <path d="M200 40 L600 40 L600 98 L560 98 C548 98 540 104 540 112 L200 104Z" fill="url(#hat)"/>
+      <path d="M200 156 L540 148 C540 156 548 162 560 162 L600 162 L600 220 L200 220Z" fill="url(#hat)"/>
+      <path d="M200 40 C170 40 150 60 150 84 L176 104 L200 104Z" fill="#f4b9a6"/>
+      <path d="M200 220 C170 220 150 200 150 176 L176 156 L200 156Z" fill="#f4b9a6"/>
+      <path d="M200 104 L540 112 L540 148 L200 156Z" fill="#7a3530"/>
+      <path d="M300 106 q14 -6 24 4 q-10 8 -24 -4Z" fill="#e09a35"/>
+      <path d="M420 151 q16 6 26 -4 q-12 -8 -26 4Z" fill="#e09a35"/>
+      <rect x="542" y="96" width="60" height="68" fill="#e8927c"/>
+      <rect x="538" y="108" width="8" height="44" rx="4" fill="#f6e7d8"/>
+      <line x1="200" y1="10" x2="200" y2="250" stroke="#7a3b08" stroke-width="2" stroke-dasharray="6 6"/>
+      <g transform="translate(290 0)">
+        <rect x="-300" y="126" width="330" height="8" rx="4" fill="#d9a45c"/>
+        <path d="M28 124 q16 -2 18 6 q-2 8 -18 6Z" fill="#c7893a"/>
+        <rect x="-46" y="122" width="22" height="16" rx="4" fill="#3ee07a"/>
+        <rect x="-300" y="118" width="70" height="24" rx="8" fill="#a8702e"/>
+      </g>
+    </svg>
+    <span class="l" style="left:56px;top:56px">摄像头看得到</span>
+    <span class="l" style="left:330px;top:56px">耳道里，看不到</span>
+  </div>
+  <div class="alarm">记号看不见了 · 太深，退出！</div>
+  <span class="brand">耳道观察</span><span class="page">3/5</span>
+</section>
+
+<!-- 4 准备 -->
+<section class="s br" id="s4">
+  <h2>你只需要</h2>
+  <ul class="need">
+    <li>一部 iPhone <small>当摄像头</small></li>
+    <li>一台 Mac <small>屏幕镜像，正对着看</small></li>
+    <li>一支马克笔 <small>越鲜艳越好</small></li>
+    <li><span class="no">可视耳勺</span> <small>不用买</small></li>
+  </ul>
+  <ol class="steps">
+    <li><div><b>投屏到 Mac</b><span>控制中心 → 屏幕镜像 → 选你的 Mac</span></div></li>
+    <li><div><b>耳勺画记号</b><span>进耳道不超过 1 厘米的位置画一圈</span></div></li>
+    <li><div><b>点一下记号</b><span>网页里点「校准记号」，它就自己盯着</span></div></li>
+  </ol>
+  <span class="brand">耳道观察</span><span class="page">4/5</span>
+</section>
+
+<!-- 5 实话 -->
+<section class="s" id="s5">
+  <h2>先说实话</h2>
+  <ul class="hon">
+    <li><b>只看得到耳道外段。</b>手机在耳朵外面，看不到鼓膜附近。</li>
+    <li><b>记号离开画面也会报警。</b>这是故意的：看不见记号就停手。</li>
+    <li><b>需要台灯补光。</b>网页里大多开不了 iPhone 闪光灯。</li>
+    <li><b>不是医疗器械。</b>耳朵疼、出血、流脓，请看医生。</li>
+  </ul>
+  <p class="end">免费网页，不用下载<br><span class="acc">今晚掏耳朵，看着掏。</span></p>
+  <span class="brand">耳道观察</span><span class="page">5/5</span>
+</section>
+
+<!-- 链接分享缩略图 -->
+<section class="s share" id="share">
+  <div>
+    <h1>掏耳朵<br><span class="acc">终于能看着掏了</span></h1>
+    <p>iPhone 当摄像头，Mac 当屏幕<br>耳勺捅深了会报警</p>
+  </div>
+  <div class="lens" id="shareLens"></div>
+</section>
+
+<script>
+// 分享图复用封面的耳朵插画
+document.getElementById('shareLens').innerHTML=document.querySelector('#s1 .lens').innerHTML;
+</script>
+</body>
+</html>

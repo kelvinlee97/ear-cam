@@ -8,6 +8,8 @@
 <meta name="description" content="iPhone 当摄像头，Mac 当屏幕，耳勺捅深了会报警。不用买可视耳勺，打开网页就能用。">
 <meta property="og:title" content="掏耳朵这件事，终于能看着做了">
 <meta property="og:description" content="iPhone 当摄像头，Mac 当屏幕，耳勺捅深了会报警。不用买可视耳勺。">
+<meta property="og:image" content="https://raw.githack.com/kelvinlee97/ear-cam/main/promo/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:"Huang You";src:url(fonts/huangyou.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"WenKai";src:url(fonts/wenkai.woff2) format("woff2");font-display:swap}
@@ -33,8 +35,8 @@ h3{font-size:clamp(24px,5.5vw,32px)}
 p{max-width:34em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font:600 18px/1 var(--ui);text-decoration:none;border:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
 .btn:active{transform:scale(.97)}
-.btn.amber{background:var(--amber);color:var(--brown);box-shadow:0 10px 30px -8px #f0a53088}
-.btn.amber:hover{box-shadow:0 14px 36px -6px #f0a530bb}
+.btn.amber{background:var(--amber);color:var(--brown);box-shadow:0 8px 18px -8px #000c}
+.btn.amber:hover{background:var(--amber2);box-shadow:0 12px 24px -10px #000d}
 .btn.ghost{background:transparent;color:var(--milk);box-shadow:inset 0 0 0 2px #f6e7d855}
 .btn.dark{background:var(--brown);color:var(--amber2)}
 .note{font:14px/1.5 var(--ui);color:var(--milk2)}
@@ -50,8 +52,7 @@ p{max-width:34em}
 .dark{position:absolute;inset:0;background:#120810;
   --x:50%;--y:50%;--r:22%;
   -webkit-mask-image:radial-gradient(circle at var(--x) var(--y),transparent 0 var(--r),#000 calc(var(--r) + 14%));
-  mask-image:radial-gradient(circle at var(--x) var(--y),transparent 0 var(--r),#000 calc(var(--r) + 14%));
-  transition:--r .6s}
+  mask-image:radial-gradient(circle at var(--x) var(--y),transparent 0 var(--r),#000 calc(var(--r) + 14%));}
 .lens .hint{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:600 13px/1 var(--ui);color:#f6e7d8aa;pointer-events:none}
 .copy{padding:8px 20px calc(28px + env(safe-area-inset-bottom));display:grid;gap:16px;justify-items:start;max-width:1120px;margin:0 auto;width:100%}
 .copy h1 span{color:var(--amber)}
@@ -87,7 +88,7 @@ p{max-width:34em}
 #demo{background:var(--amber);color:var(--brown);margin-top:100px;padding:88px 0 96px;border-radius:44px 44px 0 0}
 #demo h2{max-width:14em}
 #demo .lede{color:#5a2c10;margin-top:12px}
-.panel{margin-top:40px;background:#fff3dd;border-radius:32px;padding:20px;box-shadow:0 24px 50px -24px #7a3b0880;display:grid;gap:18px}
+.panel{margin-top:40px;background:#fff3dd;border-radius:32px;padding:20px;box-shadow:0 24px 40px -24px #0000004d;display:grid;gap:18px}
 .dia{position:relative}
 .panel svg{width:100%;height:auto;display:block;border-radius:20px;background:#ffe9c4}
 .dia span{position:absolute;font:600 clamp(12px,2.6vw,16px)/1.2 var(--ui);color:#7a3b08;white-space:nowrap}
@@ -119,7 +120,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .need{list-style:none;padding:0;margin-top:36px;display:grid;gap:0}
 .need li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid #f6e7d822;font:clamp(28px,7vw,46px)/1.15 var(--disp)}
 .need li small{font:15px/1.4 var(--ui);color:var(--milk2);text-align:right;max-width:13em}
-.need li.no{color:#f6e7d866;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--amber)}
+.need li.no{color:#b9a093;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--amber)}
 
 /* ---------- 实话 ---------- */
 #honest{padding:96px 0}
@@ -133,13 +134,28 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .end{background:radial-gradient(120% 90% at 50% 0%,#3b1d2b,var(--night2));border-radius:40px;padding:56px 24px;text-align:center;display:grid;gap:20px;justify-items:center}
 .end h2 span{color:var(--amber)}
 .end .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-#copied{min-height:1.5em}
+#copied{min-height:1.5em;-webkit-user-select:all;user-select:all;overflow-wrap:anywhere}
 footer{padding:0 20px 40px;text-align:center}
+.qr{display:flex;gap:16px;align-items:center;background:var(--milk);color:var(--brown);border-radius:24px;padding:14px 20px 14px 14px;text-align:left}
+.qr[hidden]{display:none}
+.qr .code{width:132px;flex:none;aspect-ratio:1}
+.qr .code svg{display:block;width:100%;height:100%}
+.qr p{font:15px/1.5 var(--ui);color:#5a2c10;max-width:15em}
+.qr b{display:block;font-size:18px;color:var(--brown);margin-bottom:2px}
+.inapp{position:sticky;top:0;z-index:8;background:var(--amber);color:var(--brown);font:600 15px/1.45 var(--ui);padding:12px 20px;padding-top:calc(12px + env(safe-area-inset-top))}
+.inapp[hidden],.guide[hidden],.btn[hidden]{display:none}
+.guide{position:fixed;inset:0;z-index:10;background:#120810eb;display:grid;align-content:start;justify-items:end;padding:calc(12px + env(safe-area-inset-top)) 18px 24px}
+.guide .arrow{width:110px;height:128px;margin-right:6px}
+.guide .gbox{justify-self:stretch;max-width:420px;margin:8px auto 0;display:grid;gap:14px;text-align:center;justify-items:center}
+.guide h3{color:var(--amber)}
+.guide p{font-size:18px}
+.guide p b{color:var(--amber2);font-family:var(--ui)}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="inapp" id="inapp" hidden><span id="inappBar"></span></div>
 
 <header id="hero">
   <div class="top"><b>耳道观察</b><a href="#story">我为什么做它</a></div>
@@ -175,8 +191,9 @@ footer{padding:0 20px 40px;text-align:center}
     <div class="copy">
       <h1>掏耳朵这件事，<br><span>终于能看着做了。</span></h1>
       <p>iPhone 当摄像头，Mac 当屏幕，耳勺捅深了会报警。不用买可视耳勺，打开网页就能用。</p>
+      <div class="qr" hidden><div class="code"></div><p><b>用 iPhone 相机扫一扫</b>它要用手机的后置摄像头，在电脑上打开没用。</p></div>
       <div class="row">
-        <a class="btn amber" href="app/index.html">打开试用</a>
+        <a class="btn amber go" href="app/index.html">打开试用</a>
         <a class="btn ghost" href="#demo">先看它怎么报警</a>
       </div>
       <span class="note">请用 iPhone 的 Safari 打开 · 免费</span>
@@ -201,11 +218,17 @@ footer{padding:0 20px 40px;text-align:center}
       </li>
       <li class="beat">
         <div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true">
-          <path d="M40 60 L70 52 L74 78 L44 86Z" fill="#cdb3a6"/>
-          <path d="M74 60 L160 30 L170 100 L76 72Z" fill="#f0a530" opacity=".35"/>
-          <path d="M150 70 C160 66 168 76 164 86" stroke="#e8927c" stroke-width="10" fill="none" stroke-linecap="round"/>
-          <path d="M30 120 L120 96" stroke="#f6e7d8" stroke-width="4" stroke-linecap="round"/>
-          <path d="M118 96 q8 -4 10 2" stroke="#f6e7d8" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <defs><linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#ffc766" stop-opacity=".75"/><stop offset="1" stop-color="#f0a530" stop-opacity="0"/></linearGradient></defs>
+          <path d="M74 58 L182 22 L188 124 L74 84Z" fill="url(#beam)"/>
+          <g transform="rotate(-8 46 71)">
+            <rect x="12" y="62" width="50" height="18" rx="6" fill="#cdb3a6"/>
+            <path d="M60 58 L76 54 L76 88 L60 84Z" fill="#ead8cb"/>
+            <rect x="26" y="66" width="12" height="10" rx="3" fill="#8a7468"/>
+          </g>
+          <path d="M150 46 C176 40 188 66 182 86 C176 104 160 108 152 100 C146 94 152 86 158 84 C164 80 160 72 154 70 C146 66 142 52 150 46Z" fill="#e8927c"/>
+          <ellipse cx="164" cy="82" rx="6" ry="5" fill="#3a1416"/>
+          <path d="M40 122 L134 96" stroke="#f6e7d8" stroke-width="4" stroke-linecap="round"/>
+          <path d="M132 96 q9 -4 11 3" stroke="#f6e7d8" stroke-width="4" fill="none" stroke-linecap="round"/>
           <text x="100" y="146" text-anchor="middle" font-size="11" fill="#cdb3a6" font-family="sans-serif">少一只手</text>
         </svg></div>
         <div><h3>光不够</h3><p>拿手电照，就少一只手拉耳朵；不照，什么都看不清。</p></div>
@@ -278,7 +301,7 @@ footer{padding:0 20px 40px;text-align:center}
       </svg>
       <span style="left:3%;top:6%">摄像头看得到</span>
       <span style="left:34%;top:6%">耳道里，看不到</span>
-      <span style="left:32.5%;bottom:5%">← 耳道口</span>
+      <span style="left:32.5%;bottom:5%">耳道口</span>
       <span style="left:80%;bottom:10%">鼓膜</span>
       </div>
       <div class="ctrl">
@@ -328,9 +351,10 @@ footer{padding:0 20px 40px;text-align:center}
     <div class="end">
       <h2>今晚掏耳朵，<br><span>看着掏。</span></h2>
       <div class="row">
-        <a class="btn amber" href="app/index.html">打开耳道观察</a>
+        <a class="btn amber go" href="app/index.html">打开耳道观察</a>
         <button class="btn ghost" id="copy" type="button">复制链接，发给朋友</button>
       </div>
+      <div class="qr" hidden><div class="code"></div><p><b>用 iPhone 相机扫一扫</b>扫完在 Safari 里打开。</p></div>
       <span class="note" id="copied">请用 iPhone 的 Safari 打开 · 免费 · 画面只在你的手机上</span>
     </div>
   </div>
@@ -339,7 +363,16 @@ footer{padding:0 20px 40px;text-align:center}
 
 <footer><span class="note">耳道观察 · 一个人做的小工具</span></footer>
 <div class="flash" id="flash" aria-hidden="true"></div>
+<div class="guide" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideT">
+  <svg class="arrow" viewBox="0 0 120 140" aria-hidden="true"><path d="M14 132 C30 70 64 34 104 18" fill="none" stroke="#ffc766" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/><path d="M84 12 L108 16 L100 40" fill="none" stroke="#ffc766" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="gbox">
+    <h3 id="guideT">先换到 Safari 打开</h3>
+    <p id="guideP"></p>
+    <button class="btn amber" id="guideOk" type="button">知道了</button>
+  </div>
+</div>
 
+<script src="vendor/qrcode.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -363,7 +396,8 @@ function follow(e){
 }
 lens.addEventListener('pointermove',follow);
 lens.addEventListener('pointerdown',follow);
-lens.addEventListener('touchmove',e=>{follow(e);e.preventDefault()},{passive:false});
+lens.addEventListener('touchmove',follow,{passive:true});
+if(matchMedia('(hover: hover) and (pointer: fine)').matches)$('hint').textContent='移动鼠标，照一照';
 
 /* 报警演示 */
 const depth=$('depth'),spoon=$('spoon'),state=$('state'),flash=$('flash');
@@ -379,9 +413,33 @@ function upd(){
 }
 depth.addEventListener('input',upd);upd();
 
+/* 微信、小红书等应用内浏览器开不了相机：引导到 Safari */
+const ua=navigator.userAgent;
+const host=/MicroMessenger/i.test(ua)?['微信','在默认浏览器中打开']:/xhsdiscover/i.test(ua)?['小红书','在浏览器打开']:/Weibo|QQ\/|aweme|Douyin|DingTalk|AlipayClient/i.test(ua)?['这个 App','在浏览器打开']:null;
+if(host){
+  $('inappBar').textContent=`在${host[0]}里打不开相机：点右上角「···」，选「${host[1]}」。`;
+  $('inapp').hidden=false;
+  const g=$('guide');
+  $('guideP').innerHTML='';
+  $('guideP').append(`${host[0]}里的网页用不了摄像头。点右上角的「···」，再选 `,Object.assign(document.createElement('b'),{textContent:`「${host[1]}」`}),'。');
+  document.querySelectorAll('.go').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();g.hidden=false;$('guideOk').focus()}));
+  $('guideOk').addEventListener('click',()=>{g.hidden=true});
+}
+
+/* 电脑上打开：显示二维码，让人用 iPhone 扫 */
+const appUrl=new URL('app/index.html',location.href).href;
+if(!host&&matchMedia('(hover: hover) and (pointer: fine)').matches&&window.qrcode){
+  const q=qrcode(0,'M');q.addData(appUrl);q.make();
+  const n=q.getModuleCount(),m=2,w=n+m*2;
+  let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+m} ${y+m}h1v1h-1z`;
+  const svg=`<svg viewBox="0 0 ${w} ${w}" shape-rendering="crispEdges" role="img" aria-label="打开耳道观察的二维码"><rect width="${w}" height="${w}" fill="#f6e7d8"/><path d="${d}" fill="#2a1208"/></svg>`;
+  document.querySelectorAll('.qr').forEach(el=>{el.querySelector('.code').innerHTML=svg;el.hidden=false});
+  document.querySelectorAll('.go').forEach(a=>a.hidden=true);
+}
+
 /* 复制链接 */
 $('copy').addEventListener('click',async()=>{
-  const url=location.href.split('#')[0];
+  const url=location.href.split('#')[0].split('?')[0];
   const text='掏耳朵终于能看着掏了：iPhone 当摄像头，Mac 当屏幕，捅深了会报警。用 Safari 打开 '+url;
   try{await navigator.clipboard.writeText(text);$('copied').textContent='已复制，去粘贴给朋友吧'}
   catch{$('copied').textContent=url}
