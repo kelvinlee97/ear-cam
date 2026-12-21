@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>耳道观察</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:#fff;font:16px/1.45 -apple-system,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+#view{position:fixed;inset:0;width:100%;height:100%;object-fit:contain}
+#v{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+#alarm{position:fixed;inset:0;border:0 solid #f22;pointer-events:none;display:none;background:#f003}
+#alarm.on{display:block;border-width:24px;animation:fl .25s steps(2) infinite}
+@keyframes fl{50%{background:#f007}}
+#alarm b{position:absolute;top:40%;width:100%;text-align:center;font-size:44px;text-shadow:0 2px 8px #000}
+#top{position:fixed;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 12px 10px;display:flex;gap:10px;align-items:center;background:linear-gradient(#000b,transparent);font-size:14px}
+#state{padding:4px 10px;border-radius:14px;background:#fff3;font-weight:600}
+#state.ok{background:#1a7f37}#state.bad{background:#d11}
+#rec{color:#f44;font-weight:700;display:none}
+#gear{margin-left:auto}
+#side{position:fixed;right:calc(10px + env(safe-area-inset-right));top:25%;bottom:30%;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px}
+#zoom{writing-mode:vertical-lr;direction:rtl;flex:1;width:44px;accent-color:#fff}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:linear-gradient(transparent,#000c)}
+button{font:inherit;color:#fff;border:0;border-radius:18px;background:#ffffff2e;min-height:44px;padding:0 12px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#bar button{height:72px;font-size:16px;font-weight:600}
+button.on{background:#d11}
+button:disabled{opacity:.35}
+.sheet{position:fixed;inset:0;background:#000e;display:none;flex-direction:column;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));gap:12px;overflow:auto;z-index:5}
+.sheet.show{display:flex}
+.sheet h2{font-size:20px}
+.sheet p,.sheet li{color:#ccc;font-size:15px}
+.sheet ol{padding-left:20px;display:grid;gap:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1;height:52px}
+.pri{background:#f0a530;color:#2a1208}
+#prev{max-width:100%;max-height:55vh;border-radius:12px;align-self:center;background:#111}
+#aiWrap{position:relative;align-self:center;max-width:100%}
+#aiImg{max-width:100%;max-height:50vh;border-radius:12px;display:block}
+#aiBox{position:absolute;inset:0;pointer-events:none}
+#aiBox i{position:absolute;border:2px solid #ff0;border-radius:6px}
+#aiTxt{white-space:pre-wrap}
+label{display:grid;gap:6px;font-size:15px}
+input[type=range]{accent-color:#d11}
+input[type=password]{font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid #555;background:#111;color:#fff}
+.warn{color:#f99!important}
+</style>
+</head>
+<body>
+<video id="v" playsinline muted autoplay></video>
+<canvas id="view"></canvas>
+<div id="alarm"><b>太深了！退出</b></div>
+
+<div id="top">
+  <span id="state">记号未校准</span>
+  <span id="rec">● 录像中</span>
+  <button id="gear">设置</button>
+</div>
+<div id="side"><span>放大</span><input id="zoom" type="range" min="1" max="6" step="0.1" value="1.5"><span>1×</span></div>
+
+<div id="bar">
+  <button id="cal">校准记号</button>
+  <button id="ai">AI 检查</button>
+  <button id="vid">录像</button>
+  <button id="shot" class="pri">拍照</button>
+</div>
+
+<!-- 开始页 -->
+<div class="sheet show" id="intro">
+  <h2>耳道观察</h2>
+  <ol>
+    <li>Mac 和 iPhone 连同一 WiFi。iPhone 控制中心 → 屏幕镜像 → 选你的 Mac。</li>
+    <li>耳勺上在<b>安全深度</b>（进耳道不超过 1 cm 的位置）画一圈鲜艳记号：荧光绿、蓝或粉色马克笔最好，别用黄色、棕色、红色。</li>
+    <li>先打开控制中心的手电筒，再点下面「开始」。如果相机启动时手电筒灭了，改用台灯照耳朵。</li>
+    <li>把耳勺放到画面里，点「校准记号」，再点一下画面里的记号。</li>
+    <li>记号进了耳道、在画面里消失，就会响铃加红屏。<b>手机调成非静音</b>，否则不会响。</li>
+  </ol>
+  <p class="warn">把记号移出画面也会报警，这是故意的。看不到记号就停手。耳朵疼、出血、流脓请就医。</p>
+  <button class="pri" id="go" style="height:56px">开始</button>
+</div>
+
+<!-- 预览/保存 -->
+<div class="sheet" id="save">
+  <h2 id="saveT">保存</h2>
+  <img id="prev" alt=""><video id="prevV" playsinline controls style="display:none;max-width:100%;max-height:55vh;border-radius:12px"></video>
+  <p>点「存到相册」，在弹出的分享菜单里选「存储图像」或「存储视频」。</p>
+  <div class="row"><button class="pri" id="share">存到相册</button><button id="closeSave">关闭</button></div>
+</div>
+
+<!-- AI 结果 -->
+<div class="sheet" id="aiS">
+  <h2>AI 检查</h2>
+  <div id="aiWrap"><img id="aiImg" alt=""><div id="aiBox"></div></div>
+  <p id="aiTxt">分析中…</p>
+  <p class="warn">AI 判断仅供参考，不能代替医生。</p>
+  <div class="row"><button id="closeAi">返回</button></div>
+</div>
+
+<!-- 设置 -->
+<div class="sheet" id="set">
+  <h2>设置</h2>
+  <label>亮度 <input id="lum" type="range" min="0.6" max="2.5" step="0.05" value="1.2"></label>
+  <label>报警灵敏度（越靠右越容易报警）<input id="sens" type="range" min="0.1" max="0.6" step="0.05" value="0.3"></label>
+  <div class="row"><button id="torch">试开闪光灯</button><button id="mute">报警声：开</button></div>
+  <label>Claude API key（用于 AI 检查，只存在这台手机上）
+    <input id="key" type="password" placeholder="sk-ant-…" autocomplete="off"></label>
+  <p>没有 key 时 AI 检查不能用，其他功能正常。在 platform.claude.com 申请，按次付费。</p>
+  <div class="row"><button class="pri" id="closeSet">完成</button></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const v=$('v'),view=$('view'),ctx=view.getContext('2d');
+const ana=document.createElement('canvas'),actx=ana.getContext('2d',{willReadFrequently:true});
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,x)=>{try{localStorage.setItem(k,x)}catch{}}};
+
+let stream,track,audio,osc,muted=false;
+let calMode=false,marker=null,base=0,baseN=0,low=0,high=0,alarm=false;
+let rec=null,chunks=[],pending=null;
+
+$('key').value=store.get('key')||'';
+$('ai').disabled=!$('key').value;
+
+/* ---------- 相机 ---------- */
+async function start(){
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+  }catch(e){$('state').textContent='相机打不开：'+e.name;return}
+  v.srcObject=stream;track=stream.getVideoTracks()[0];
+  await v.play().catch(()=>{});
+  requestAnimationFrame(loop);
+}
+
+/* 当前放大后的取景区域（视频坐标） */
+function crop(){
+  const w=v.videoWidth,h=v.videoHeight,z=+$('zoom').value;
+  return{sx:(w-w/z)/2,sy:(h-h/z)/2,sw:w/z,sh:h/z};
+}
+const filt=()=>`brightness(${$('lum').value}) contrast(1.15) saturate(1.15)`;
+
+function drawTo(c,x){
+  const {sx,sy,sw,sh}=crop();
+  if(c.width!==Math.round(sw)){c.width=Math.round(sw);c.height=Math.round(sh)}
+  x.filter=filt();x.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);x.filter='none';
+}
+
+/* ---------- 记号检测 ---------- */
+function hsv(r,g,b){
+  r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;
+  let h=0;if(d){h=M===r?((g-b)/d)%6:M===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}
+  return[h,M?d/M:0,M];
+}
+function count(){
+  // 整个视频帧（不受放大影响）缩小到 120px 宽来数记号像素
+  const W=120,H=Math.round(120*v.videoHeight/v.videoWidth)||68;
+  ana.width=W;ana.height=H;actx.drawImage(v,0,0,W,H);
+  const d=actx.getImageData(0,0,W,H).data;let n=0;
+  for(let i=0;i<d.length;i+=4){
+    const[h,s,val]=hsv(d[i],d[i+1],d[i+2]);
+    const dh=Math.min(Math.abs(h-marker.h),360-Math.abs(h-marker.h));
+    if(dh<16&&s>Math.max(.3,marker.s*.55)&&val>.18)n++;
+  }
+  return n;
+}
+function check(){
+  if(!marker)return;
+  const n=count();
+  if(baseN<15){base+=n;baseN++;if(baseN===15){base/=15;if(base<4){setState('记号太小或颜色不清，请重新校准','bad');marker=null;return}setState('监控中','ok')}return}
+  const lim=Math.max(2,base*+$('sens').value);
+  if(n<lim){low++;high=0}else if(n>base*.5){high++;low=0}
+  if(!alarm&&low>=4)setAlarm(true);
+  if(alarm&&high>=4)setAlarm(false);
+}
+function setState(t,c){const s=$('state');s.textContent=t;s.className=c||''}
+function setAlarm(on){
+  alarm=on;$('alarm').classList.toggle('on',on);setState(on?'记号消失！':'监控中',on?'bad':'ok');
+  if(!audio||muted)return;
+  if(on){osc=audio.createOscillator();const g=audio.createGain();osc.type='square';osc.frequency.value=1400;g.gain.value=.25;osc.connect(g).connect(audio.destination);
+    const lfo=audio.createOscillator(),lg=audio.createGain();lfo.frequency.value=6;lg.gain.value=.25;lfo.connect(lg).connect(g.gain);lfo.start();osc.start();osc._lfo=lfo}
+  else if(osc){osc.stop();osc._lfo.stop();osc=null}
+}
+
+/* ---------- 主循环 ---------- */
+function loop(){
+  if(v.videoWidth){drawTo(view,ctx);check()}
+  requestAnimationFrame(loop);
+}
+
+/* ---------- 校准：点画面里的记号 ---------- */
+$('cal').onclick=()=>{
+  if(alarm)setAlarm(false);
+  marker=null;calMode=true;setState('点一下画面里的记号');$('cal').classList.add('on');
+};
+view.addEventListener('click',e=>{
+  if(!calMode||!v.videoWidth)return;
+  const r=view.getBoundingClientRect(),sc=Math.min(r.width/view.width,r.height/view.height);
+  const ox=(r.width-view.width*sc)/2,oy=(r.height-view.height*sc)/2;
+  const cx=(e.clientX-r.left-ox)/sc,cy=(e.clientY-r.top-oy)/sc;
+  if(cx<0||cy<0||cx>view.width||cy>view.height)return;
+  const {sx,sy,sw}=crop(),k=sw/view.width,vx=sx+cx*k,vy=sy+cy*k;
+  // 原始帧取样（不带滤镜）
+  const t=document.createElement('canvas');t.width=v.videoWidth;t.height=v.videoHeight;const tx=t.getContext('2d');tx.drawImage(v,0,0);
+  const R=Math.max(3,Math.round(v.videoWidth/200)),d=tx.getImageData(Math.max(0,vx-R),Math.max(0,vy-R),R*2,R*2).data;
+  let sxh=0,syh=0,ss=0,n=0;
+  for(let i=0;i<d.length;i+=4){const[h,s]=hsv(d[i],d[i+1],d[i+2]);sxh+=Math.cos(h*Math.PI/180)*s;syh+=Math.sin(h*Math.PI/180)*s;ss+=s;n++}
+  const h=(Math.atan2(syh,sxh)*180/Math.PI+360)%360,s=ss/n;
+  calMode=false;$('cal').classList.remove('on');
+  if(s<.3){setState('这里颜色不够鲜艳，换个记号色再校准','bad');return}
+  marker={h,s};base=0;baseN=0;low=high=0;setState('校准中…');
+});
+
+/* ---------- 拍照 / 录像 / 保存 ---------- */
+const ts=()=>new Date().toLocaleString('sv').replace(/[ :]/g,'-');
+function openSave(blob,name,isVid){
+  pending=new File([blob],name,{type:blob.type});
+  const u=URL.createObjectURL(blob);
+  $('prev').style.display=isVid?'none':'';$('prevV').style.display=isVid?'':'none';
+  if(isVid)$('prevV').src=u;else $('prev').src=u;
+  $('saveT').textContent=isVid?'录像':'照片';$('save').classList.add('show');
+}
+$('shot').onclick=()=>{
+  const c=document.createElement('canvas');drawTo(c,c.getContext('2d'));
+  c.toBlob(b=>openSave(b,`耳道-${ts()}.jpg`,false),'image/jpeg',.92);
+};
+$('vid').onclick=()=>{
+  if(rec){rec.stop();return}
+  const mt=['video/mp4','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+  if(!mt){setState('这个浏览器不支持录像','bad');return}
+  chunks=[];rec=new MediaRecorder(view.captureStream(30),{mimeType:mt});
+  rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstop=()=>{const b=new Blob(chunks,{type:mt});rec=null;$('vid').classList.remove('on');$('vid').textContent='录像';$('rec').style.display='none';
+    openSave(b,`耳道-${ts()}.${mt==='video/mp4'?'mp4':'webm'}`,true)};
+  rec.start(1000);$('vid').classList.add('on');$('vid').textContent='停止';$('rec').style.display='inline';
+};
+$('share').onclick=async()=>{
+  if(!pending)return;
+  try{
+    if(navigator.canShare?.({files:[pending]})){await navigator.share({files:[pending]});return}
+  }catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(pending);a.download=pending.name;a.click();
+};
+$('closeSave').onclick=()=>{$('save').classList.remove('show');$('prevV').pause()};
+
+/* ---------- AI 检查（需要 Claude API key） ---------- */
+const schema={type:'object',additionalProperties:false,required:['visible','earwax','clean','redness','bleeding','summary'],properties:{
+  visible:{type:'boolean',description:'画面里能否看清耳道口'},
+  earwax:{type:'array',description:'可见耳屎位置，坐标为 0-1000 的归一化值',items:{type:'object',additionalProperties:false,required:['x0','y0','x1','y1'],properties:{x0:{type:'integer'},y0:{type:'integer'},x1:{type:'integer'},y1:{type:'integer'}}}},
+  clean:{type:'boolean',description:'可见范围内是否基本干净'},
+  redness:{type:'boolean'},bleeding:{type:'boolean'},
+  summary:{type:'string',description:'给用户的一两句中文说明'}}};
+$('ai').onclick=async()=>{
+  const key=$('key').value.trim();if(!key)return;
+  const c=document.createElement('canvas');drawTo(c,c.getContext('2d'));
+  const url=c.toDataURL('image/jpeg',.85);
+  $('aiImg').src=url;$('aiBox').innerHTML='';$('aiTxt').textContent='分析中…';$('aiS').classList.add('show');
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{
+      'content-type':'application/json','x-api-key':key,'anthropic-version':'2026-10-21',
+      'anthropic-beta':'server-side-fallback-2026-07-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-opus-5-5',max_tokens:4000,fallbacks:'default',
+        output_config:{effort:'low',format:{type:'json_schema',schema}},
+        messages:[{role:'user',content:[
+          {type:'image',source:{type:'base64',media_type:'image/jpeg',data:url.split(',')[1]}},
+          {type:'text',text:'这是用户用手机后置摄像头自拍的耳朵和外耳道口照片，用户正在自己清理耳朵。请找出画面里可见的耳屎位置，判断可见范围内是否已基本干净，是否有红肿或出血。只依据画面，看不清就如实说。'}]}]})});
+    const j=await r.json();
+    if(!r.ok)throw new Error(j.error?.message||r.status);
+    if(j.stop_reason==='refusal')throw new Error('AI 拒绝分析这张图');
+    const t=j.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+    const a=JSON.parse(t);
+    $('aiBox').innerHTML=a.earwax.map(b=>`<i style="left:${b.x0/10}%;top:${b.y0/10}%;width:${(b.x1-b.x0)/10}%;height:${(b.y1-b.y0)/10}%"></i>`).join('');
+    const tags=[!a.visible&&'看不清耳道口',a.earwax.length?`发现 ${a.earwax.length} 处耳屎（黄框）`:'没看到耳屎',a.clean&&'可见范围基本干净',a.redness&&'⚠ 有红肿',a.bleeding&&'⚠ 有出血，停止并就医'].filter(Boolean);
+    $('aiTxt').textContent=tags.join('　')+'\n'+a.summary;
+  }catch(e){$('aiTxt').textContent='检查失败：'+e.message}
+};
+$('closeAi').onclick=()=>$('aiS').classList.remove('show');
+
+/* ---------- 设置 ---------- */
+$('gear').onclick=()=>$('set').classList.add('show');
+$('closeSet').onclick=()=>{$('set').classList.remove('show');store.set('key',$('key').value.trim());$('ai').disabled=!$('key').value.trim()};
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent='报警声：'+(muted?'关':'开');if(muted&&osc){osc.stop();osc._lfo.stop();osc=null}};
+$('torch').onclick=async()=>{
+  const on=!$('torch').classList.contains('on');
+  try{await track.applyConstraints({advanced:[{torch:on}]});$('torch').classList.toggle('on',on);$('torch').textContent=on?'关闪光灯':'试开闪光灯'}
+  catch{$('torch').textContent='此浏览器不支持'}
+};
+
+$('go').onclick=()=>{
+  try{audio=new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();g.gain.value=0;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.05)}catch{}
+  $('intro').classList.remove('show');start();
+};
+}
+</script>
+</body>
+</html>
