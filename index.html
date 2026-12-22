@@ -1,24 +1,29 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1f0f17">
-<title>耳道观察：掏耳朵，终于能看着做了</title>
-<meta name="description" content="iPhone 当摄像头，Mac 当屏幕，耳勺捅深了会报警。不用买可视耳勺，打开网页就能用。">
-<meta property="og:title" content="掏耳朵这件事，终于能看着做了">
-<meta property="og:description" content="iPhone 当摄像头，Mac 当屏幕，耳勺捅深了会报警。不用买可视耳勺。">
-<meta property="og:image" content="https://raw.githack.com/kelvinlee97/ear-cam/main/promo/share.png">
+<title>Wax Watch: clean your ears and actually see it</title>
+<meta name="description" content="Your iPhone is the camera, your Mac is the screen, and an alarm goes off if the pick goes too deep. No ear camera to buy.">
+<link rel="canonical" href="https://kelvinlee97.github.io/ear-cam/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kelvinlee97.github.io/ear-cam/">
+<meta property="og:title" content="Clean your ears. Actually see it.">
+<meta property="og:description" content="Your iPhone is the camera, your Mac is the screen, and an alarm goes off if the pick goes too deep. No ear camera to buy.">
+<meta property="og:image" content="https://kelvinlee97.github.io/ear-cam/promo/en/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:"Huang You";src:url(fonts/huangyou.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"WenKai";src:url(fonts/wenkai.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gluten";src:url(fonts/gluten.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(fonts/atkinson.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Huang You";src:url(fonts/huangyou.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:"WenKai";src:url(fonts/wenkai.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF}
 :root{
   --night:#1f0f17;--night2:#2d1722;--milk:#f6e7d8;--milk2:#cdb3a6;
   --amber:#f0a530;--amber2:#ffc766;--wax:#c9791d;--brown:#2a1208;
   --skin:#e8927c;--skin2:#b4584a;--skin3:#f4b9a6;--alarm:#e5322d;--mark:#3ee07a;
-  --disp:"Huang You","PingFang SC","Hiragino Sans GB",sans-serif;
-  --body:"WenKai","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --disp:"Gluten","Huang You","PingFang SC","Hiragino Sans GB",sans-serif;
+  --body:"Atkinson","WenKai","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --ui:-apple-system,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;min-width:0}
@@ -28,7 +33,7 @@ body{background:var(--night);color:var(--milk);font:17px/1.75 var(--body);overfl
 a{color:inherit}
 :focus-visible{outline:3px solid var(--amber2);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.12;letter-spacing:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.12;letter-spacing:0;text-wrap:balance}
 h1{font-size:clamp(40px,11vw,84px)}
 h2{font-size:clamp(32px,8vw,60px)}
 h3{font-size:clamp(24px,5.5vw,32px)}
@@ -44,8 +49,10 @@ p{max-width:34em}
 /* ---------- 首屏 ---------- */
 #hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding-top:env(safe-area-inset-top)}
 .top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font:600 15px/1 var(--ui)}
-.top b{font:22px/1 var(--disp);font-weight:400;color:var(--amber)}
-.top a{text-decoration:none;color:var(--milk2)}
+.top b{font:700 22px/1 var(--disp);color:var(--amber)}
+.top nav{display:flex;align-items:center;gap:8px}
+.top a{text-decoration:none;color:var(--milk2);padding:15px 8px}
+#lang{font:600 15px/1 var(--ui);min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #f6e7d855;background:none;color:var(--milk);cursor:pointer}
 .stage{position:relative;display:grid;place-items:center;padding:0 20px}
 .lens{position:relative;width:min(80vw,44svh,520px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#140910;box-shadow:0 0 0 10px var(--night2),0 0 0 11px #f6e7d822,0 40px 80px -20px #000}
 .lens svg{position:absolute;inset:0;width:100%;height:100%}
@@ -80,7 +87,7 @@ p{max-width:34em}
   .beat:nth-child(even) .pic{order:2;justify-self:end}
 }
 .turn{margin:100px auto 0;max-width:820px;text-align:center;display:grid;gap:22px;justify-items:center}
-.turn .q{font:clamp(28px,7vw,48px)/1.25 var(--disp);color:var(--milk)}
+.turn .q{text-wrap:balance;font:700 clamp(28px,7vw,48px)/1.25 var(--disp);color:var(--milk)}
 .turn .q em{font-style:normal;color:var(--amber)}
 .turn p{font-size:19px;color:var(--milk2)}
 
@@ -118,7 +125,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 /* ---------- 你只需要 ---------- */
 #need{background:var(--brown);color:var(--milk);padding:96px 0}
 .need{list-style:none;padding:0;margin-top:36px;display:grid;gap:0}
-.need li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid #f6e7d822;font:clamp(28px,7vw,46px)/1.15 var(--disp)}
+.need li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid #f6e7d822;font:700 clamp(26px,6.6vw,46px)/1.15 var(--disp)}
 .need li small{font:15px/1.4 var(--ui);color:var(--milk2);text-align:right;max-width:13em}
 .need li.no{color:#b9a093;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--amber)}
 
@@ -149,6 +156,7 @@ footer{padding:0 20px 40px;text-align:center}
 .guide .gbox{justify-self:stretch;max-width:420px;margin:8px auto 0;display:grid;gap:14px;text-align:center;justify-items:center}
 .guide h3{color:var(--amber)}
 .guide p{font-size:18px}
+#anyway{color:var(--milk);font:600 16px/1.4 var(--ui);padding:12px}
 .guide p b{color:var(--amber2);font-family:var(--ui)}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
@@ -158,10 +166,10 @@ footer{padding:0 20px 40px;text-align:center}
 <div class="inapp" id="inapp" hidden><span id="inappBar"></span></div>
 
 <header id="hero">
-  <div class="top"><b>耳道观察</b><a href="#story">我为什么做它</a></div>
+  <div class="top"><b data-i="brand">Wax Watch</b><nav><a href="#story" data-i="why">Why I made it</a><button id="lang" type="button" lang="zh-CN">中文</button></nav></div>
   <div class="heroGrid">
     <div class="stage">
-      <div class="lens" id="lens" aria-label="用手电光照亮耳道口的插画，手指拖动可以移动光圈">
+      <div class="lens" id="lens" role="img" aria-label="Illustration of an ear lit by a small circle of light that follows your finger">
         <svg viewBox="0 0 400 400" aria-hidden="true">
           <defs>
             <radialGradient id="skinG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#f6c1ad"/><stop offset=".6" stop-color="#e8927c"/><stop offset="1" stop-color="#a24b40"/></radialGradient>
@@ -185,18 +193,18 @@ footer{padding:0 20px 40px;text-align:center}
           <path d="M150 240 q10 10 24 8" stroke="#ffd9a0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>
         </svg>
         <div class="dark" id="dark"></div>
-        <div class="hint" id="hint">按住拖动，照一照</div>
+        <div class="hint" id="hint">Drag to look around</div>
       </div>
     </div>
     <div class="copy">
-      <h1>掏耳朵这件事，<br><span>终于能看着做了。</span></h1>
-      <p>iPhone 当摄像头，Mac 当屏幕，耳勺捅深了会报警。不用买可视耳勺，打开网页就能用。</p>
-      <div class="qr" hidden><div class="code"></div><p><b>用 iPhone 相机扫一扫</b>它要用手机的后置摄像头，在电脑上打开没用。</p></div>
+      <h1 data-i="h1">Clean your ears.<br><span>Actually see it.</span></h1>
+      <p data-i="sub">Your iPhone is the camera, your Mac is the screen, and an alarm goes off if the pick goes too deep. No ear camera to buy. It runs in your browser.</p>
+      <div class="qr" hidden><div class="code"></div><p data-i="qr1"><b>Scan with your iPhone</b>It needs the camera on the back of your phone, so it won’t work on a computer.</p></div>
       <div class="row">
-        <a class="btn amber go" href="app/index.html">打开试用</a>
-        <a class="btn ghost" href="#demo">先看它怎么报警</a>
+        <a class="btn amber go" href="app/index.html" data-i="try">Try it now</a>
+        <a class="btn ghost" href="#demo" data-i="see">See the alarm first</a>
       </div>
-      <span class="note">请用 iPhone 的 Safari 打开 · 免费</span>
+      <span class="note" data-i="n1">Free. Open it in Safari on your iPhone.</span>
     </div>
   </div>
 </header>
@@ -204,17 +212,17 @@ footer{padding:0 20px 40px;text-align:center}
 <main>
 <section id="story">
   <div class="wrap">
-    <h2>我为什么做它</h2>
-    <p class="lede">我是那种耳朵一痒，就忍不住要掏的人。掏了这么多年，有四件事一直没解决。</p>
+    <h2 data-i="why">Why I made it</h2>
+    <p class="lede" data-i="lede">I can’t leave an itchy ear alone. After years of picking at mine, four things still bugged me.</p>
     <ol class="beats">
       <li class="beat">
         <div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true">
           <rect x="40" y="16" width="120" height="118" rx="60" fill="#3b2230" stroke="#cdb3a6" stroke-width="4"/>
           <path d="M84 50 C120 42 140 70 136 96 C132 116 112 124 98 116 C88 110 96 96 104 92 C110 88 104 78 96 76 C84 72 80 60 84 50Z" fill="#e8927c"/>
           <ellipse cx="106" cy="92" rx="10" ry="9" fill="#120810"/>
-          <text x="100" y="146" text-anchor="middle" font-size="11" fill="#cdb3a6" font-family="sans-serif">镜子里</text>
+          <text x="100" y="146" text-anchor="middle" font-size="11" fill="#cdb3a6" font-family="sans-serif" data-i="b1s">in the mirror</text>
         </svg></div>
-        <div><h3>看不见</h3><p>侧着头对着镜子，只照得到耳廓。耳道是一个黑洞，掏到哪儿全凭手感。</p></div>
+        <div><h3 data-i="b1">I couldn’t see</h3><p data-i="b1p">Head tilted at the mirror, all I got was the outside of my ear. The canal was a black hole, and I was going by feel.</p></div>
       </li>
       <li class="beat">
         <div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true">
@@ -229,9 +237,9 @@ footer{padding:0 20px 40px;text-align:center}
           <ellipse cx="164" cy="82" rx="6" ry="5" fill="#3a1416"/>
           <path d="M40 122 L134 96" stroke="#f6e7d8" stroke-width="4" stroke-linecap="round"/>
           <path d="M132 96 q9 -4 11 3" stroke="#f6e7d8" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <text x="100" y="146" text-anchor="middle" font-size="11" fill="#cdb3a6" font-family="sans-serif">少一只手</text>
+          <text x="100" y="146" text-anchor="middle" font-size="11" fill="#cdb3a6" font-family="sans-serif" data-i="b2s">one hand short</text>
         </svg></div>
-        <div><h3>光不够</h3><p>拿手电照，就少一只手拉耳朵；不照，什么都看不清。</p></div>
+        <div><h3 data-i="b2">Never enough light</h3><p data-i="b2p">Hold a flashlight and there’s no hand left to pull your ear back. Put it down and you can’t see a thing.</p></div>
       </li>
       <li class="beat">
         <div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true">
@@ -240,9 +248,9 @@ footer{padding:0 20px 40px;text-align:center}
           <rect x="166" y="58" width="6" height="34" rx="3" fill="#f6e7d8"/>
           <path d="M0 75 L140 75" stroke="#f6e7d8" stroke-width="4" stroke-linecap="round"/>
           <path d="M140 75 q8 -6 12 0" stroke="#f6e7d8" stroke-width="4" fill="none"/>
-          <text x="100" y="134" text-anchor="middle" font-size="11" fill="#cdb3a6" font-family="sans-serif">鼓膜就在最里面</text>
+          <text x="100" y="134" text-anchor="middle" font-size="11" fill="#cdb3a6" font-family="sans-serif" data-i="b3s">the eardrum is right there</text>
         </svg></div>
-        <div><h3>怕掏伤</h3><p>最怕的是一不留神捅深了。每次下手前都要停一下，心里没底。</p></div>
+        <div><h3 data-i="b3">Scared of going too deep</h3><p data-i="b3p">One slip and you’re in too far. I’d stop before every single try, never quite sure.</p></div>
       </li>
       <li class="beat">
         <div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true">
@@ -251,26 +259,26 @@ footer{padding:0 20px 40px;text-align:center}
           <ellipse cx="100" cy="72" rx="26" ry="22" fill="#c46a5a" opacity=".6"/>
           <ellipse cx="96" cy="70" rx="14" ry="12" fill="#e09a35" opacity=".5"/>
           <rect x="70" y="30" width="60" height="84" rx="4" fill="#f6e7d8" opacity=".18"/>
-          <text x="100" y="146" text-anchor="middle" font-size="11" fill="#cdb3a6" font-family="sans-serif">糊的</text>
+          <text x="100" y="146" text-anchor="middle" font-size="11" fill="#cdb3a6" font-family="sans-serif" data-i="b4s">blurry</text>
         </svg></div>
-        <div><h3>想记录</h3><p>偶尔掏出一大块，想拍下来给人看。手机对着耳朵，拍出来糊成一片。</p></div>
+        <div><h3 data-i="b4">No proof</h3><p data-i="b4p">Every so often there’s a big one, and you want to show somebody. I’d point my phone at my ear and get a blur.</p></div>
       </li>
     </ol>
 
     <div class="turn">
-      <p class="q">有一天我盯着手机背后那颗摄像头想：<br><em>它离我耳朵，比我的眼睛近多了。</em></p>
-      <p>于是我做了「耳道观察」：手机拍，Mac 屏幕看，耳勺上画一道记号，记号一进耳道就报警。</p>
+      <p class="q" data-i="q">Then one day I looked at the camera on the back of my phone:<br><em>it can get closer to my ear than my eyes ever will.</em></p>
+      <p data-i="qp">So I made Wax Watch. The phone films, the Mac shows it, and a mark on your ear pick trips an alarm the moment it slips inside.</p>
     </div>
   </div>
 </section>
 
 <section id="demo">
   <div class="wrap">
-    <h2>耳勺捅深了，它会喊停</h2>
-    <p class="lede">在耳勺的安全深度处画一圈荧光记号。摄像头一直盯着它：记号还在画面里，说明还浅；记号钻进耳道看不见了，马上响铃加红屏。拖一下试试。</p>
+    <h2 data-i="dh">Too deep? It yells stop</h2>
+    <p class="lede" data-i="dl">Draw a bright ring on your ear pick to mark how far in is far enough. While the camera can see the ring, you’re still shallow. When it disappears into your ear, the alarm sounds and the screen flashes red. Drag the slider to try it.</p>
     <div class="panel">
       <div class="dia">
-      <svg id="canal" viewBox="0 0 640 260" role="img" aria-label="耳道剖面示意：耳勺从左边伸入，荧光记号越过耳道口时触发报警">
+      <svg id="canal" viewBox="0 0 640 260" role="img" aria-label="Cross-section of an ear canal. The pick enters from the left, and the alarm goes off once the bright mark passes the opening.">
         <defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#b4584a" stroke-width="2" opacity=".35"/></pattern></defs>
         <!-- 镜头可见区 -->
         <rect x="0" y="0" width="200" height="260" fill="#fff6e4"/>
@@ -299,23 +307,23 @@ footer{padding:0 20px 40px;text-align:center}
           <rect x="-300" y="118" width="70" height="24" rx="8" fill="#a8702e"/>
         </g>
       </svg>
-      <span style="left:3%;top:6%">摄像头看得到</span>
-      <span style="left:34%;top:6%">耳道里，看不到</span>
-      <span style="left:32.5%;bottom:5%">耳道口</span>
-      <span style="left:80%;bottom:10%">鼓膜</span>
+      <span style="left:3%;top:6%" data-i="l1">Camera sees this</span>
+      <span style="left:34%;top:6%" data-i="l2">Inside, out of sight</span>
+      <span style="left:32.5%;bottom:5%" data-i="l3">Opening</span>
+      <span style="left:80%;bottom:10%" data-i="l4">Eardrum</span>
       </div>
       <div class="ctrl">
-        <div class="lab"><label for="depth">推进耳勺</label><span id="state" aria-live="polite">记号在画面里 · 安全</span></div>
+        <div class="lab"><label for="depth" data-i="push">Push the pick in</label><span id="state" aria-live="polite">Mark in view</span></div>
         <input id="depth" type="range" min="0" max="100" value="18">
       </div>
     </div>
 
     <div class="how">
-      <h3>三步开始</h3>
+      <h3 data-i="hh">Set it up in three steps</h3>
       <ol class="steps">
-        <li><div><b>投屏到 Mac</b><span>iPhone 和 Mac 连同一个 WiFi，控制中心里点「屏幕镜像」，选你的 Mac。</span></div></li>
-        <li><div><b>耳勺画记号</b><span>用荧光绿、蓝或粉色马克笔，在进耳道不超过 1 厘米的位置画一圈。</span></div></li>
-        <li><div><b>点一下记号</b><span>打开网页，点「校准记号」，再点画面里的记号。之后它自己盯着。</span></div></li>
+        <li><div><b data-i="s1">Mirror to your Mac</b><span data-i="s1p">Put both on the same Wi-Fi. In Control Center, tap Screen Mirroring and pick your Mac.</span></div></li>
+        <li><div><b data-i="s2">Mark your ear pick</b><span data-i="s2p">With a neon green, blue or pink marker, draw a ring no more than 1 cm (under half an inch) from the tip.</span></div></li>
+        <li><div><b data-i="s3">Tap the mark</b><span data-i="s3p">Open the page, tap Set mark, then tap the ring on screen. It keeps watch from there.</span></div></li>
       </ol>
     </div>
   </div>
@@ -323,25 +331,25 @@ footer{padding:0 20px 40px;text-align:center}
 
 <section id="need">
   <div class="wrap">
-    <h2>你只需要</h2>
+    <h2 data-i="nh">All you need</h2>
     <ul class="need">
-      <li>一部 iPhone <small>后置摄像头当放大镜</small></li>
-      <li>一台 Mac <small>屏幕镜像，正对着你看</small></li>
-      <li>一支马克笔 <small>颜色越鲜艳越好</small></li>
-      <li>你自己的耳勺 <small>就是平时那支</small></li>
-      <li class="no">可视耳勺 <small>不用买</small></li>
+      <li data-i="n_1">An iPhone <small>its back camera is the magnifier</small></li>
+      <li data-i="n_2">A Mac <small>the big screen in front of you</small></li>
+      <li data-i="n_3">A marker <small>the brighter the better</small></li>
+      <li data-i="n_4">Your own ear pick <small>the one you already use</small></li>
+      <li class="no" data-i="n_5">An ear camera <small>skip it</small></li>
     </ul>
   </div>
 </section>
 
 <section id="honest">
   <div class="wrap">
-    <h2>先说实话</h2>
+    <h2 data-i="oh">What it can’t do</h2>
     <ul class="honest">
-      <li><b>只看得到耳道外段。</b>手机镜头在耳朵外面，看不到鼓膜附近。</li>
-      <li><b>记号离开画面也会报警。</b>这是故意的：看不见记号，就停手。</li>
-      <li><b>需要另外补光。</b>iPhone 网页大多开不了闪光灯，准备一盏台灯或手电。</li>
-      <li><b>不是医疗器械。</b>耳朵疼、出血、流脓，请去看医生。</li>
+      <li data-i="o1"><b>It only sees the outer canal.</b> Your phone stays outside your ear, so it can’t see anywhere near the eardrum.</li>
+      <li data-i="o2"><b>Losing sight of the mark also sets it off.</b> That’s on purpose. If you can’t see the mark, stop.</li>
+      <li data-i="o3"><b>You’ll need a light.</b> Web pages usually can’t switch on the iPhone flashlight, so have a desk lamp ready.</li>
+      <li data-i="o4"><b>It’s not a medical device.</b> Doctors generally advise against putting anything in your ear canal. If your ear hurts, bleeds or leaks, go see one.</li>
     </ul>
   </div>
 </section>
@@ -349,26 +357,27 @@ footer{padding:0 20px 40px;text-align:center}
 <section id="go">
   <div class="wrap">
     <div class="end">
-      <h2>今晚掏耳朵，<br><span>看着掏。</span></h2>
+      <h2 data-i="eh">Doing it anyway?<br><span>At least look.</span></h2>
       <div class="row">
-        <a class="btn amber go" href="app/index.html">打开耳道观察</a>
-        <button class="btn ghost" id="copy" type="button">复制链接，发给朋友</button>
+        <a class="btn amber go" href="app/index.html" data-i="open">Open Wax Watch</a>
+        <button class="btn ghost" id="copy" type="button" data-i="cp">Copy link for a friend</button>
       </div>
-      <div class="qr" hidden><div class="code"></div><p><b>用 iPhone 相机扫一扫</b>扫完在 Safari 里打开。</p></div>
-      <span class="note" id="copied">请用 iPhone 的 Safari 打开 · 免费 · 画面只在你的手机上</span>
+      <div class="qr" hidden><div class="code"></div><p data-i="qr2"><b>Scan with your iPhone</b>Then open it in Safari.</p></div>
+      <span class="note" id="copied" data-i="n2">Free, no sign-up. Open it in Safari on your iPhone.</span>
     </div>
   </div>
 </section>
 </main>
 
-<footer><span class="note">耳道观察 · 一个人做的小工具</span></footer>
+<footer><span class="note" data-i="ft">Wax Watch, a small tool made by one person</span></footer>
 <div class="flash" id="flash" aria-hidden="true"></div>
 <div class="guide" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideT">
   <svg class="arrow" viewBox="0 0 120 140" aria-hidden="true"><path d="M14 132 C30 70 64 34 104 18" fill="none" stroke="#ffc766" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/><path d="M84 12 L108 16 L100 40" fill="none" stroke="#ffc766" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div class="gbox">
-    <h3 id="guideT">先换到 Safari 打开</h3>
+    <h3 id="guideT" data-i="gt">Open this in Safari</h3>
     <p id="guideP"></p>
-    <button class="btn amber" id="guideOk" type="button">知道了</button>
+    <button class="btn amber" id="guideOk" type="button" data-i="ok">Got it</button>
+    <a id="anyway" href="app/index.html"></a>
   </div>
 </div>
 
@@ -376,6 +385,82 @@ footer{padding:0 20px 40px;text-align:center}
 <script>
 {
 const $=id=>document.getElementById(id);
+
+/* 语言：默认英文（HTML 里就是英文），中文在 ZH 里；?lang= > 上次选择 > 浏览器语言 */
+const ZH={
+ "brand": "耳道观察",
+ "why": "我为什么做它",
+ "h1": "掏耳朵这件事，<br><span>终于能看着做了。</span>",
+ "sub": "iPhone 当摄像头，Mac 当屏幕，耳勺捅深了会报警。不用买可视耳勺，打开网页就能用。",
+ "qr1": "<b>用 iPhone 相机扫一扫</b>它要用手机的后置摄像头，在电脑上打开没用。",
+ "try": "打开试用",
+ "see": "先看它怎么报警",
+ "n1": "请用 iPhone 的 Safari 打开 · 免费",
+ "lede": "我是那种耳朵一痒，就忍不住要掏的人。掏了这么多年，有四件事一直没解决。",
+ "b1": "看不见",
+ "b1p": "侧着头对着镜子，只照得到耳廓。耳道是一个黑洞，掏到哪儿全凭手感。",
+ "b1s": "镜子里",
+ "b2": "光不够",
+ "b2p": "拿手电照，就少一只手拉耳朵；不照，什么都看不清。",
+ "b2s": "少一只手",
+ "b3": "怕掏伤",
+ "b3p": "最怕的是一不留神捅深了。每次下手前都要停一下，心里没底。",
+ "b3s": "鼓膜就在最里面",
+ "b4": "想记录",
+ "b4p": "偶尔掏出一大块，想拍下来给人看。手机对着耳朵，拍出来糊成一片。",
+ "b4s": "糊的",
+ "q": "有一天我盯着手机背后那颗摄像头想：<br><em>它离我耳朵，比我的眼睛近多了。</em>",
+ "qp": "于是我做了「耳道观察」：手机拍，Mac 屏幕看，耳勺上画一道记号，记号一进耳道就报警。",
+ "dh": "耳勺捅深了，它会喊停",
+ "dl": "在耳勺的安全深度处画一圈荧光记号。摄像头一直盯着它：记号还在画面里，说明还浅；记号钻进耳道看不见了，马上响铃加红屏。拖一下试试。",
+ "l1": "摄像头看得到",
+ "l2": "耳道里，看不到",
+ "l3": "耳道口",
+ "l4": "鼓膜",
+ "push": "推进耳勺",
+ "hh": "三步开始",
+ "s1": "投屏到 Mac",
+ "s1p": "iPhone 和 Mac 连同一个 WiFi，控制中心里点「屏幕镜像」，选你的 Mac。",
+ "s2": "耳勺画记号",
+ "s2p": "用荧光绿、蓝或粉色马克笔，在进耳道不超过 1 厘米的位置画一圈。",
+ "s3": "点一下记号",
+ "s3p": "打开网页，点「校准记号」，再点画面里的记号。之后它自己盯着。",
+ "nh": "你只需要",
+ "n_1": "一部 iPhone <small>后置摄像头当放大镜</small>",
+ "n_2": "一台 Mac <small>屏幕镜像，正对着你看</small>",
+ "n_3": "一支马克笔 <small>颜色越鲜艳越好</small>",
+ "n_4": "你自己的耳勺 <small>就是平时那支</small>",
+ "n_5": "可视耳勺 <small>不用买</small>",
+ "oh": "先说实话",
+ "o1": "<b>只看得到耳道外段。</b>手机镜头在耳朵外面，看不到鼓膜附近。",
+ "o2": "<b>记号离开画面也会报警。</b>这是故意的：看不见记号，就停手。",
+ "o3": "<b>需要另外补光。</b>iPhone 网页大多开不了闪光灯，准备一盏台灯或手电。",
+ "o4": "<b>不是医疗器械。</b>医生一般不建议往耳道里伸东西；耳朵疼、出血、流脓，请去看医生。",
+ "eh": "今晚掏耳朵，<br><span>看着掏。</span>",
+ "open": "打开耳道观察",
+ "cp": "复制链接，发给朋友",
+ "qr2": "<b>用 iPhone 相机扫一扫</b>扫完在 Safari 里打开。",
+ "n2": "请用 iPhone 的 Safari 打开 · 免费 · 不用注册",
+ "ft": "耳道观察 · 一个人做的小工具",
+ "gt": "先换到 Safari 打开",
+ "ok": "知道了"
+};
+const S={
+en:{title:document.title,other:'中文',drag:'Drag to look around',move:'Move your mouse to look around',safe:'Mark in view',deep:'Mark is gone. Too deep, pull out!',
+ lens:$('lens').getAttribute('aria-label'),canal:$('canal').getAttribute('aria-label'),qr:'QR code that opens Wax Watch',
+ bar:a=>`${a} can block the camera. Tap ··· at the top right and open this page in your browser.`,
+ guide:a=>`Pages opened inside ${a} often can’t use the camera. Tap ··· at the top right, then choose to open in your browser.`,anyway:'Try it here anyway',
+ share:'Clean your ears and actually see it: iPhone as the camera, Mac as the screen, and an alarm if you go too deep. Open in Safari: ',copied:'Copied. Go paste it to a friend.'},
+zh:{title:'耳道观察：掏耳朵，终于能看着做了',other:'EN',drag:'按住拖动，照一照',move:'移动鼠标，照一照',safe:'记号在画面里 · 安全',deep:'记号看不见了 · 太深，退出！',
+ lens:'用手电光照亮耳道口的插画，手指拖动可以移动光圈',canal:'耳道剖面示意：耳勺从左边伸入，荧光记号越过耳道口时触发报警',qr:'打开耳道观察的二维码',
+ bar:a=>`${a} 里可能打不开相机。点右上角「···」，选择在浏览器中打开。`,
+ guide:a=>`${a} 里的网页常常用不了摄像头。点右上角的「···」，再选择在浏览器中打开。`,anyway:'仍然在这里试试',
+ share:'掏耳朵终于能看着掏了：iPhone 当摄像头，Mac 当屏幕，捅深了会报警。用 Safari 打开 ',copied:'已复制，去粘贴给朋友吧'}};
+const EN={};document.querySelectorAll('[data-i]').forEach(e=>{EN[e.dataset.i]=e.innerHTML});
+const mem={get(){try{return localStorage.getItem('waxwatch-lang')}catch{}},set(x){try{localStorage.setItem('waxwatch-lang',x)}catch{}}};
+const pick=[new URLSearchParams(location.search).get('lang'),mem.get(),/^zh/i.test(navigator.language)?'zh':'en'].find(x=>x==='en'||x==='zh');
+let L=S[pick],lang=pick;
+const mouse=matchMedia('(hover: hover) and (pointer: fine)').matches;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* 首屏：光圈跟手，没碰时自己慢慢晃 */
@@ -397,7 +482,6 @@ function follow(e){
 lens.addEventListener('pointermove',follow);
 lens.addEventListener('pointerdown',follow);
 lens.addEventListener('touchmove',follow,{passive:true});
-if(matchMedia('(hover: hover) and (pointer: fine)').matches)$('hint').textContent='移动鼠标，照一照';
 
 /* 报警演示 */
 const depth=$('depth'),spoon=$('spoon'),state=$('state'),flash=$('flash');
@@ -407,41 +491,52 @@ function upd(){
   spoon.setAttribute('transform',`translate(${x} 0)`);
   depth.style.setProperty('--p',v+'%');
   const deep=x+MARK>MOUTH;
-  state.textContent=deep?'记号看不见了 · 太深，退出！':'记号在画面里 · 安全';
+  state.textContent=deep?L.deep:L.safe;
   state.classList.toggle('bad',deep);
   flash.classList.toggle('on',deep);
 }
-depth.addEventListener('input',upd);upd();
+depth.addEventListener('input',upd);
 
-/* 微信、小红书等应用内浏览器开不了相机：引导到 Safari */
+/* Instagram、Facebook、TikTok 的应用内浏览器可能开不了相机：引导到系统浏览器 */
 const ua=navigator.userAgent;
-const host=/MicroMessenger/i.test(ua)?['微信','在默认浏览器中打开']:/xhsdiscover/i.test(ua)?['小红书','在浏览器打开']:/Weibo|QQ\/|aweme|Douyin|DingTalk|AlipayClient/i.test(ua)?['这个 App','在浏览器打开']:null;
+const host=/Instagram/i.test(ua)?'Instagram':/FBAN|FBAV|FB_IAB/i.test(ua)?'Facebook':/TikTok|musical_ly|BytedanceWebview/i.test(ua)?'TikTok':null;
 if(host){
-  $('inappBar').textContent=`在${host[0]}里打不开相机：点右上角「···」，选「${host[1]}」。`;
   $('inapp').hidden=false;
-  const g=$('guide');
-  $('guideP').innerHTML='';
-  $('guideP').append(`${host[0]}里的网页用不了摄像头。点右上角的「···」，再选 `,Object.assign(document.createElement('b'),{textContent:`「${host[1]}」`}),'。');
-  document.querySelectorAll('.go').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();g.hidden=false;$('guideOk').focus()}));
-  $('guideOk').addEventListener('click',()=>{g.hidden=true});
+  document.querySelectorAll('.go').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('guide').hidden=false;$('guideOk').focus()}));
+  $('guideOk').addEventListener('click',()=>{$('guide').hidden=true});
 }
 
 /* 电脑上打开：显示二维码，让人用 iPhone 扫 */
-const appUrl=new URL('app/index.html',location.href).href;
-if(!host&&matchMedia('(hover: hover) and (pointer: fine)').matches&&window.qrcode){
-  const q=qrcode(0,'M');q.addData(appUrl);q.make();
+function drawQR(url){
+  const q=qrcode(0,'M');q.addData(url);q.make();
   const n=q.getModuleCount(),m=2,w=n+m*2;
   let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+m} ${y+m}h1v1h-1z`;
-  const svg=`<svg viewBox="0 0 ${w} ${w}" shape-rendering="crispEdges" role="img" aria-label="打开耳道观察的二维码"><rect width="${w}" height="${w}" fill="#f6e7d8"/><path d="${d}" fill="#2a1208"/></svg>`;
+  const svg=`<svg viewBox="0 0 ${w} ${w}" shape-rendering="crispEdges" role="img" aria-label="${L.qr}"><rect width="${w}" height="${w}" fill="#f6e7d8"/><path d="${d}" fill="#2a1208"/></svg>`;
   document.querySelectorAll('.qr').forEach(el=>{el.querySelector('.code').innerHTML=svg;el.hidden=false});
   document.querySelectorAll('.go').forEach(a=>a.hidden=true);
 }
 
+function setLang(x){
+  lang=x;L=S[x];const D=x==='zh'?ZH:EN;
+  document.documentElement.lang=x==='zh'?'zh-CN':'en';document.title=L.title;
+  document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=D[e.dataset.i]});
+  $('lang').textContent=L.other;$('lang').lang=x==='zh'?'en':'zh-CN';
+  $('hint').textContent=mouse?L.move:L.drag;
+  $('lens').setAttribute('aria-label',L.lens);$('canal').setAttribute('aria-label',L.canal);
+  const app=new URL('app/index.html?lang='+x,location.href).href;
+  document.querySelectorAll('.go,#anyway').forEach(a=>{a.href=app});
+  $('anyway').textContent=L.anyway;
+  if(host){$('inappBar').textContent=L.bar(host);$('guideP').textContent=L.guide(host)}
+  else if(mouse&&window.qrcode)drawQR(app);
+  upd();
+}
+setLang(pick);
+$('lang').addEventListener('click',()=>{const x=lang==='en'?'zh':'en';mem.set(x);setLang(x)});
+
 /* 复制链接 */
 $('copy').addEventListener('click',async()=>{
-  const url=location.href.split('#')[0].split('?')[0];
-  const text='掏耳朵终于能看着掏了：iPhone 当摄像头，Mac 当屏幕，捅深了会报警。用 Safari 打开 '+url;
-  try{await navigator.clipboard.writeText(text);$('copied').textContent='已复制，去粘贴给朋友吧'}
+  const url=location.href.split('#')[0].split('?')[0]+(lang==='zh'?'?lang=zh':'');
+  try{await navigator.clipboard.writeText(L.share+url);$('copied').textContent=L.copied}
   catch{$('copied').textContent=url}
 });
 }
