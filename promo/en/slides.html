@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wax Watch: Instagram carousel</title>
+<style>
+@font-face{font-family:"Gluten";src:url(../../fonts/gluten.woff2) format("woff2");font-weight:600 800}
+@font-face{font-family:"Atkinson";src:url(../../fonts/atkinson.woff2) format("woff2");font-weight:400 700}
+:root{--night:#1f0f17;--night2:#2d1722;--milk:#f6e7d8;--milk2:#cdb3a6;--amber:#f0a530;--amber2:#ffc766;--brown:#2a1208;--alarm:#e5322d;
+  --disp:"Gluten",sans-serif;--body:"Atkinson",sans-serif;--ui:"Atkinson",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:#555;display:grid;gap:40px;padding:40px;justify-content:center}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--night);color:var(--milk);font-family:var(--body);padding:96px 88px;display:flex;flex-direction:column}
+.s.am{background:var(--amber);color:var(--brown)}
+.s.br{background:var(--brown)}
+h1,h2{font-family:var(--disp);font-weight:700;line-height:1.08}
+h1{font-size:118px}
+h2{font-size:96px}
+.acc{color:var(--amber)}
+.am .acc{color:#7a2e08}
+.tag{font:600 34px/1 var(--ui);color:var(--milk2);display:flex;gap:18px;flex-wrap:wrap}
+.tag span{border:3px solid #f6e7d855;border-radius:999px;padding:16px 28px}
+.page{position:absolute;right:88px;bottom:72px;font:600 30px/1 var(--ui);color:var(--milk2)}
+.am .page{color:#7a3b08}
+.brand{position:absolute;left:88px;bottom:72px;font:700 44px/1 var(--disp);color:var(--amber)}
+.am .brand{color:var(--brown)}
+/* 封面 */
+.lens{width:760px;height:760px;border-radius:50%;overflow:hidden;position:relative;align-self:center;margin:56px 0 64px;box-shadow:0 0 0 18px var(--night2),0 0 0 20px #f6e7d822}
+.lens svg{position:absolute;inset:0;width:100%;height:100%}
+.lens .dk{position:absolute;inset:0;background:#120810;-webkit-mask-image:radial-gradient(circle at 52% 58%,transparent 0 27%,#000 44%);mask-image:radial-gradient(circle at 52% 58%,transparent 0 27%,#000 44%)}
+/* 痛点 */
+.pain{list-style:none;padding:0;margin-top:72px;display:grid;gap:40px}
+.pain li{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:baseline;border-bottom:3px solid #f6e7d81f;padding-bottom:40px}
+.pain b{font:700 84px/1 var(--disp);color:var(--amber);font-weight:700}
+.pain span{font-size:44px;line-height:1.5;color:var(--milk)}
+/* 原理 */
+.dia{margin-top:64px;background:#fff3dd;border-radius:48px;padding:36px;position:relative}
+.dia svg{width:100%;display:block;border-radius:28px}
+.dia .l{position:absolute;font:700 30px/1.2 var(--ui);color:#7a3b08}
+.alarm{margin-top:40px;align-self:flex-start;background:var(--alarm);color:#fff;font:700 46px/1 var(--ui);padding:28px 44px;border-radius:999px}
+.big{font-size:46px;line-height:1.55;margin-top:44px}
+/* 清单 */
+.need{list-style:none;padding:0;margin-top:36px}
+.need li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:24px 0;border-bottom:3px solid #f6e7d822;font:700 68px/1.1 var(--disp)}
+.need small{font:34px/1.3 var(--ui);color:var(--milk2)}
+.need .no{color:#b9a093;text-decoration:line-through;text-decoration-thickness:6px;text-decoration-color:var(--amber)}
+.steps{list-style:none;padding:0;margin-top:40px;display:grid;gap:16px;counter-reset:n}
+.steps li{counter-increment:n;display:grid;grid-template-columns:84px 1fr;gap:28px;align-items:center;background:#f6e7d812;border-radius:36px;padding:24px 30px}
+.steps li::before{content:counter(n);width:84px;height:84px;border-radius:50%;background:var(--amber);color:var(--brown);font:700 44px/84px var(--ui);text-align:center}
+.steps b{display:block;font:700 44px/1.3 var(--ui)}
+.steps span{font-size:36px;line-height:1.45;color:var(--milk2)}
+/* 实话 */
+.hon{list-style:none;padding:0;margin-top:56px;display:grid;gap:26px}
+.hon li{background:var(--night2);border-radius:36px;padding:34px 38px;font-size:40px;line-height:1.5}
+.hon b{color:var(--amber);font-family:var(--ui)}
+.end{margin-top:auto;margin-bottom:130px;padding-top:48px;font:700 76px/1.15 var(--disp)}
+/* 分享图 */
+.share{width:1200px;height:630px;padding:64px 72px;display:grid;grid-template-columns:1fr 470px;gap:40px;align-items:center}
+.share .lens{width:470px;height:470px;margin:0}
+.share h1{font-size:86px}
+.share p{font:600 32px/1.5 var(--ui);color:var(--milk2);margin-top:28px}
+
+/* English overrides */
+h1{font-size:94px}h2{font-size:92px;text-wrap:balance}
+.s{padding:84px 80px}.page{right:80px;bottom:64px}.brand{left:80px;bottom:64px}
+#s1 .lens{width:700px;height:760px;margin:70px 0 0}
+.tag{position:absolute;left:80px;bottom:60px}
+.pain{margin-top:60px;gap:34px}.pain li{grid-template-columns:1fr;gap:12px;padding-bottom:32px}.pain b{font-size:60px}.pain span{font-size:40px;line-height:1.4}
+.dia{margin-top:48px}.big{font-size:42px;margin-top:32px}
+.need{margin-top:20px}.need li{font-size:58px;padding:20px 0}
+.steps{margin-top:32px}.steps b{font-size:40px}.steps span{font-size:33px}.steps li{padding:20px 28px}
+.hon{margin-top:44px;gap:20px}.hon li{padding:28px 34px;font-size:36px;line-height:1.4}
+.end{font-size:68px;margin-bottom:104px}
+.share h1{font-size:59px}.share p{font-weight:400}
+</style>
+</head>
+<body>
+<section class="s" id="s1"><h1>Clean your ears.<br><span class="acc">Actually see it.</span></h1><div class="lens">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="skinG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#f6c1ad"/><stop offset=".6" stop-color="#e8927c"/><stop offset="1" stop-color="#a24b40"/></radialGradient>
+        <radialGradient id="holeG" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1a0a0e"/><stop offset=".7" stop-color="#3a1416"/><stop offset="1" stop-color="#7a3530"/></radialGradient>
+        <radialGradient id="waxG" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#e09a35"/><stop offset="1" stop-color="#8f5112"/></radialGradient>
+      </defs>
+      <rect width="400" height="400" fill="#8e4136"/>
+      <path d="M120 40 C260 10 360 90 350 210 C342 300 280 370 200 372 C150 374 120 340 130 300 C140 262 186 258 196 226 C206 194 160 186 150 150 C138 108 160 70 120 40Z" fill="url(#skinG)"/>
+      <path d="M150 66 C250 50 320 110 314 200 C308 270 262 326 206 334" fill="none" stroke="#b4584a" stroke-width="14" stroke-linecap="round" opacity=".7"/>
+      <path d="M168 96 C236 90 286 138 282 196" fill="none" stroke="#f9d0c0" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+      <path d="M118 236 C96 224 92 196 112 184 C130 176 150 196 146 222 C143 238 132 242 118 236Z" fill="#d97a66"/>
+      <ellipse cx="196" cy="226" rx="54" ry="46" fill="url(#holeG)"/>
+      <ellipse cx="190" cy="214" rx="30" ry="25" fill="#12060a"/>
+      <path d="M214 236 C230 230 244 240 240 254 C236 266 214 268 206 258 C200 250 204 240 214 236Z" fill="url(#waxG)"/>
+      <path d="M160 204 C168 196 182 198 182 208 C182 216 170 220 162 216 C156 213 156 208 160 204Z" fill="url(#waxG)" opacity=".9"/>
+      <circle cx="226" cy="244" r="4" fill="#fff3c8" opacity=".8"/>
+    </svg>
+    <div class="dk"></div>
+  </div>
+<div class="tag"><span>iPhone + Mac</span><span>No ear camera</span></div><span class="page">1/5</span></section>
+<section class="s" id="s2"><h2>Cleaning my own ears <span class="acc">always bugged me</span></h2><ul class="pain">
+<li><b>I couldn’t see</b><span>A mirror only shows the outside. I was going by feel.</span></li>
+<li><b>Never enough light</b><span>Hold a flashlight and you’re one hand short.</span></li>
+<li><b>Scared of going too deep</b><span>One slip and you’re in too far.</span></li>
+<li><b>No proof</b><span>A big one comes out, and the photo is a blur.</span></li></ul>
+<span class="brand">Wax Watch</span><span class="page">2/5</span></section>
+<section class="s am" id="s3"><h2>Too deep?<br><span class="acc">It yells stop</span></h2>
+<p class="big">Draw a bright ring on your ear pick. The camera watches it. When the ring disappears into your ear, the alarm sounds and the screen flashes red.</p>
+<div class="dia"><svg viewBox="0 0 640 260" aria-hidden="true">
+      <defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#b4584a" stroke-width="2" opacity=".35"/></pattern></defs>
+      <rect width="640" height="260" fill="#ffe9c4"/>
+      <rect x="0" y="0" width="200" height="260" fill="#fff6e4"/>
+      <path d="M200 40 L600 40 L600 98 L560 98 C548 98 540 104 540 112 L200 104Z" fill="#e8927c"/>
+      <path d="M200 156 L540 148 C540 156 548 162 560 162 L600 162 L600 220 L200 220Z" fill="#e8927c"/>
+      <path d="M200 40 L600 40 L600 98 L560 98 C548 98 540 104 540 112 L200 104Z" fill="url(#hat)"/>
+      <path d="M200 156 L540 148 C540 156 548 162 560 162 L600 162 L600 220 L200 220Z" fill="url(#hat)"/>
+      <path d="M200 40 C170 40 150 60 150 84 L176 104 L200 104Z" fill="#f4b9a6"/>
+      <path d="M200 220 C170 220 150 200 150 176 L176 156 L200 156Z" fill="#f4b9a6"/>
+      <path d="M200 104 L540 112 L540 148 L200 156Z" fill="#7a3530"/>
+      <path d="M300 106 q14 -6 24 4 q-10 8 -24 -4Z" fill="#e09a35"/>
+      <path d="M420 151 q16 6 26 -4 q-12 -8 -26 4Z" fill="#e09a35"/>
+      <rect x="542" y="96" width="60" height="68" fill="#e8927c"/>
+      <rect x="538" y="108" width="8" height="44" rx="4" fill="#f6e7d8"/>
+      <line x1="200" y1="10" x2="200" y2="250" stroke="#7a3b08" stroke-width="2" stroke-dasharray="6 6"/>
+      <g transform="translate(290 0)">
+        <rect x="-300" y="126" width="330" height="8" rx="4" fill="#d9a45c"/>
+        <path d="M28 124 q16 -2 18 6 q-2 8 -18 6Z" fill="#c7893a"/>
+        <rect x="-46" y="122" width="22" height="16" rx="4" fill="#3ee07a"/>
+        <rect x="-300" y="118" width="70" height="24" rx="8" fill="#a8702e"/>
+      </g>
+    </svg><span class="l" style="left:56px;top:56px">In view</span><span class="l" style="left:340px;top:56px">Out of sight</span></div>
+<div class="alarm">Too deep, pull out!</div><span class="brand">Wax Watch</span><span class="page">3/5</span></section>
+<section class="s br" id="s4"><h2>All you need</h2><ul class="need">
+<li>An iPhone <small>the camera</small></li><li>A Mac <small>the big screen</small></li><li>A marker <small>the brighter the better</small></li><li><span class="no">An ear camera</span> <small>skip it</small></li></ul>
+<ol class="steps"><li><div><b>Mirror to your Mac</b><span>Control Center, Screen Mirroring, your Mac</span></div></li>
+<li><div><b>Mark your ear pick</b><span>A ring no more than 1 cm from the tip</span></div></li>
+<li><div><b>Tap the ring on screen</b><span>It keeps watch from there</span></div></li></ol>
+<span class="brand">Wax Watch</span><span class="page">4/5</span></section>
+<section class="s" id="s5"><h2>What it can’t do</h2><ul class="hon">
+<li><b>See deep inside.</b> Only the outer canal, nowhere near the eardrum.</li>
+<li><b>Light your ear.</b> Have a desk lamp ready.</li>
+<li><b>Replace a doctor.</b> It’s not a medical device, and doctors generally advise against putting anything in your ear canal. Pain, blood or discharge? Go see one.</li></ul>
+<p class="end">Free. No download.<br><span class="acc">Link in bio.</span></p><span class="brand">Wax Watch</span><span class="page">5/5</span></section>
+<section class="s share" id="share"><div><h1>Clean your ears.<br><span class="acc">Actually see it.</span></h1><p>iPhone as the camera, Mac as the screen, and an alarm if you go too deep</p></div><div class="lens">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="skinG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#f6c1ad"/><stop offset=".6" stop-color="#e8927c"/><stop offset="1" stop-color="#a24b40"/></radialGradient>
+        <radialGradient id="holeG" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1a0a0e"/><stop offset=".7" stop-color="#3a1416"/><stop offset="1" stop-color="#7a3530"/></radialGradient>
+        <radialGradient id="waxG" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#e09a35"/><stop offset="1" stop-color="#8f5112"/></radialGradient>
+      </defs>
+      <rect width="400" height="400" fill="#8e4136"/>
+      <path d="M120 40 C260 10 360 90 350 210 C342 300 280 370 200 372 C150 374 120 340 130 300 C140 262 186 258 196 226 C206 194 160 186 150 150 C138 108 160 70 120 40Z" fill="url(#skinG)"/>
+      <path d="M150 66 C250 50 320 110 314 200 C308 270 262 326 206 334" fill="none" stroke="#b4584a" stroke-width="14" stroke-linecap="round" opacity=".7"/>
+      <path d="M168 96 C236 90 286 138 282 196" fill="none" stroke="#f9d0c0" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+      <path d="M118 236 C96 224 92 196 112 184 C130 176 150 196 146 222 C143 238 132 242 118 236Z" fill="#d97a66"/>
+      <ellipse cx="196" cy="226" rx="54" ry="46" fill="url(#holeG)"/>
+      <ellipse cx="190" cy="214" rx="30" ry="25" fill="#12060a"/>
+      <path d="M214 236 C230 230 244 240 240 254 C236 266 214 268 206 258 C200 250 204 240 214 236Z" fill="url(#waxG)"/>
+      <path d="M160 204 C168 196 182 198 182 208 C182 216 170 220 162 216 C156 213 156 208 160 204Z" fill="url(#waxG)" opacity=".9"/>
+      <circle cx="226" cy="244" r="4" fill="#fff3c8" opacity=".8"/>
+    </svg>
+    <div class="dk"></div>
+  </div></section>
+</body>
+</html>

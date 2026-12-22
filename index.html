@@ -36,6 +36,8 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.12;letter-spacing:0;text-wrap:balance}
 h1{font-size:clamp(40px,11vw,84px)}
 h2{font-size:clamp(32px,8vw,60px)}
+:lang(en) h1{font-size:clamp(30px,9.2vw,58px)}
+:lang(en) h2{font-size:clamp(30px,7.6vw,54px)}
 h3{font-size:clamp(24px,5.5vw,32px)}
 p{max-width:34em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font:600 18px/1 var(--ui);text-decoration:none;border:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
@@ -50,9 +52,11 @@ p{max-width:34em}
 #hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding-top:env(safe-area-inset-top)}
 .top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font:600 15px/1 var(--ui)}
 .top b{font:700 22px/1 var(--disp);color:var(--amber)}
+.top b,.top a{white-space:nowrap}
+@media(max-width:350px){.top a{display:none}}
 .top nav{display:flex;align-items:center;gap:8px}
 .top a{text-decoration:none;color:var(--milk2);padding:15px 8px}
-#lang{font:600 15px/1 var(--ui);min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #f6e7d855;background:none;color:var(--milk);cursor:pointer}
+#lang{white-space:nowrap;font:600 15px/1 var(--ui);min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #f6e7d855;background:none;color:var(--milk);cursor:pointer}
 .stage{position:relative;display:grid;place-items:center;padding:0 20px}
 .lens{position:relative;width:min(80vw,44svh,520px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#140910;box-shadow:0 0 0 10px var(--night2),0 0 0 11px #f6e7d822,0 40px 80px -20px #000}
 .lens svg{position:absolute;inset:0;width:100%;height:100%}
@@ -61,7 +65,7 @@ p{max-width:34em}
   -webkit-mask-image:radial-gradient(circle at var(--x) var(--y),transparent 0 var(--r),#000 calc(var(--r) + 14%));
   mask-image:radial-gradient(circle at var(--x) var(--y),transparent 0 var(--r),#000 calc(var(--r) + 14%));}
 .lens .hint{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:600 13px/1 var(--ui);color:#f6e7d8aa;pointer-events:none}
-.copy{padding:8px 20px calc(28px + env(safe-area-inset-bottom));display:grid;gap:16px;justify-items:start;max-width:1120px;margin:0 auto;width:100%}
+.copy{position:relative;padding:14px 20px calc(28px + env(safe-area-inset-bottom));display:grid;gap:16px;justify-items:start;max-width:1120px;margin:0 auto;width:100%}
 .copy h1 span{color:var(--amber)}
 .copy p{font-size:17px;color:var(--milk2)}
 .copy .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -127,7 +131,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .need{list-style:none;padding:0;margin-top:36px;display:grid;gap:0}
 .need li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid #f6e7d822;font:700 clamp(26px,6.6vw,46px)/1.15 var(--disp)}
 .need li small{font:15px/1.4 var(--ui);color:var(--milk2);text-align:right;max-width:13em}
-.need li.no{color:#b9a093;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--amber)}
+.need li.no span{color:#b9a093;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--amber)}
 
 /* ---------- 实话 ---------- */
 #honest{padding:96px 0}
@@ -307,8 +311,8 @@ footer{padding:0 20px 40px;text-align:center}
           <rect x="-300" y="118" width="70" height="24" rx="8" fill="#a8702e"/>
         </g>
       </svg>
-      <span style="left:3%;top:6%" data-i="l1">Camera sees this</span>
-      <span style="left:34%;top:6%" data-i="l2">Inside, out of sight</span>
+      <span style="left:3%;top:6%" data-i="l1">In view</span>
+      <span style="left:34%;top:6%" data-i="l2">Out of sight</span>
       <span style="left:32.5%;bottom:5%" data-i="l3">Opening</span>
       <span style="left:80%;bottom:10%" data-i="l4">Eardrum</span>
       </div>
@@ -322,7 +326,7 @@ footer{padding:0 20px 40px;text-align:center}
       <h3 data-i="hh">Set it up in three steps</h3>
       <ol class="steps">
         <li><div><b data-i="s1">Mirror to your Mac</b><span data-i="s1p">Put both on the same Wi-Fi. In Control Center, tap Screen Mirroring and pick your Mac.</span></div></li>
-        <li><div><b data-i="s2">Mark your ear pick</b><span data-i="s2p">With a neon green, blue or pink marker, draw a ring no more than 1 cm (under half an inch) from the tip.</span></div></li>
+        <li><div><b data-i="s2">Mark your ear pick</b><span data-i="s2p">With a neon green, blue or pink marker, draw a ring no more than 1&nbsp;cm (under half an inch) from the tip.</span></div></li>
         <li><div><b data-i="s3">Tap the mark</b><span data-i="s3p">Open the page, tap Set mark, then tap the ring on screen. It keeps watch from there.</span></div></li>
       </ol>
     </div>
@@ -337,7 +341,7 @@ footer{padding:0 20px 40px;text-align:center}
       <li data-i="n_2">A Mac <small>the big screen in front of you</small></li>
       <li data-i="n_3">A marker <small>the brighter the better</small></li>
       <li data-i="n_4">Your own ear pick <small>the one you already use</small></li>
-      <li class="no" data-i="n_5">An ear camera <small>skip it</small></li>
+      <li class="no" data-i="n_5"><span>An ear camera</span> <small>skip it</small></li>
     </ul>
   </div>
 </section>
@@ -430,7 +434,7 @@ const ZH={
  "n_2": "一台 Mac <small>屏幕镜像，正对着你看</small>",
  "n_3": "一支马克笔 <small>颜色越鲜艳越好</small>",
  "n_4": "你自己的耳勺 <small>就是平时那支</small>",
- "n_5": "可视耳勺 <small>不用买</small>",
+ "n_5": "<span>可视耳勺</span> <small>不用买</small>",
  "oh": "先说实话",
  "o1": "<b>只看得到耳道外段。</b>手机镜头在耳朵外面，看不到鼓膜附近。",
  "o2": "<b>记号离开画面也会报警。</b>这是故意的：看不见记号，就停手。",

@@ -5,6 +5,6 @@
 - 用户：自己给自己掏耳朵的人（iPhone + Mac）。
 - 痛点：看不见、怕掏伤、光线不够、想记录。
 - 形态：网页（GitHub 托管），无需安装。
-- 页面：`index.html` 营销落地页（小红书/朋友圈种草）；`app/index.html` 工具本体。
+- 页面：`index.html` 营销落地页（主要面向国外用户，英文为主，Instagram / TikTok 推广）；`app/index.html` 工具本体。
 - 云端 AI 检查：可选，用户填自己的 Claude API key。
 - 边界：只看得到耳道外段；不是医疗器械。
